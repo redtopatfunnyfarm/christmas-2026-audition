@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Most Interesting Man — 20-Joke Voice Audition</title>
+<style>
+  :root {
+    --bg: #120e0b;
+    --card: #1d1611;
+    --border: #3a2b1e;
+    --gold: #f1d195;
+    --red: #b83227;
+    --green: #2d6a4f;
+    --text: #f5efe6;
+    --muted: #b5a695;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px 14px 90px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top, #241912 0%, var(--bg) 65%);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 16px; }
+  h1 {
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin: 0 0 6px;
+  }
+  .sub { color: var(--muted); font-size: 0.92rem; margin: 0; }
+  .player-box {
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    background: rgba(29, 22, 17, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  audio { width: 100%; margin: 6px 0 10px; }
+  .dl-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+  }
+  .dl-links a {
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 8px;
+    margin-right: 6px;
+    display: inline-block;
+  }
+  .count-pill {
+    background: var(--green);
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  h2 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 1.15rem;
+    margin: 22px 0 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+  }
+  .item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .item.checked {
+    border-color: var(--gold);
+    background: #281e15;
+  }
+  .item input {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    accent-color: #d4a359;
+    flex-shrink: 0;
+  }
+  .title { font-weight: 700; color: var(--gold); font-size: 0.98rem; }
+  .line { margin: 4px 0 6px; font-size: 0.96rem; }
+  .meta { font-size: 0.82rem; color: var(--muted); }
+  .copy-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(18, 14, 11, 0.97);
+    border-top: 1px solid var(--border);
+    padding: 12px 14px;
+    display: flex;
+    justify-content: center;
+    z-index: 30;
+  }
+  button.copy-btn {
+    width: 100%;
+    max-width: 720px;
+    background: linear-gradient(135deg, #c99a4e, #9c6f2c);
+    color: #120e0b;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Most Interesting Man at Christmas</h1>
+    <p class="sub">4:11 Voice Audition (Dan's Voice) — Tap checkboxes as you listen</p>
+  </header>
+
+  <div class="player-box">
+    <audio controls preload="metadata" src="Christmas_20_Audition.mp3">
+      Your browser does not support HTML5 audio.
+    </audio>
+    <div class="dl-row">
+      <div class="dl-links">
+        <a href="Christmas_20_Audition.mp3" download>Download MP3 (5 MB)</a>
+        <a href="Christmas_20_Audition.wav" download>Download WAV (24 MB)</a>
+      </div>
+      <span class="count-pill" id="countPill">0 picked</span>
+    </div>
+  </div>
+
+  <h2>20 Joke Beats (Pick 7–10)</h2>
+  <div id="jokesList"></div>
+
+  <h2>Intro Options (Pick 1)</h2>
+  <div id="introsList"></div>
+
+  <h2>Closer Options (Pick 1)</h2>
+  <div id="closersList"></div>
+</div>
+
+<div class="copy-bar">
+  <button class="copy-btn" id="copyBtn">Copy My Picks to Clipboard</button>
+</div>
+
+<script>
+const jokes = [
+  ["1", "The Ugly Sweater", "I don't wear ugly Christmas sweaters. I wear seasonal couture that happens to require its own circuit breaker.", "Dan: ornament/tinsel/blinking-light sweater + flat cap w/ mini-wreath • Leo: reindeer antlers"],
+  ["2", "Tangled Christmas Lights", "My Christmas lights aren't tangled. They're a modern art installation, and I'm waiting for the museum to call.", "Dan: 3D plush tree sweater + velvet Santa hat • Leo: curled green elf hat w/ bells"],
+  ["3", "Gift Wrapping", "I wrapped this myself. If it looks like a baked potato, that's called rustic minimalism.", "Dan: plaid gift-bow sweater + striped elf hat w/ ears • Leo: fuzzy Grinch Santa hat"],
+  ["4", "The Fruitcake", "They say nobody eats fruitcake. That's because it's structural. I've been using the same one as a doorstop since ninety-eight.", "Dan: 3D fireplace mantel sweater w/ mini stockings + Victorian top hat • Leo: mini chef's toque"],
+  ["5", "The Griswold Light Switch", "I don't decorate for the neighbors. I decorate so commercial airliners know where to turn left.", "Dan: pine-garland & C9 bulb sweater + light-up antlers • Leo: mini pilot/Santa cap w/ aviators"],
+  ["6", "Some Assembly Required", "I never read the toy instructions. These seven leftover screws are what engineers call weight reduction.", "Dan: 3D dangling elf-legs sweater + candy-cane beanie • Leo: Nutcracker shako hat"],
+  ["7", "Gingerbread Architecture", "My gingerbread house didn't collapse. It's an open-concept ranch, and the HOA loves it.", "Dan: 3D frosted gingerbread sweater + peppermint beret • Leo: mini yellow hard hat w/ holly"],
+  ["8", "Christmas Eve Shopping", "I don't procrastinate my Christmas shopping. I prefer the thrilling athletic pressure of December twenty-fourth at four-thirty.", "Dan: 3D plush snowman-head sweater + light-wrapped flat cap • Leo: gold tree-topper star crown"],
+  ["9", "Re-Gifting", "I don't re-gift. I curate pre-loved presents and give them a second chance at happiness.", "Dan: dangling mini-gift-box sweater + giant red gift bow • Leo: mini evergreen wreath halo"],
+  ["10", "Cookies for Santa", "We leave cookies out for Santa. I test them every twenty minutes for quality control. It's a heavy responsibility.", "Dan: plush Santa-belly & belt sweater + frosting Santa hat • Leo: classic tilted Santa hat"],
+  ["11", "Batteries Not Included", "The box said batteries not included. Amateur hour. I travel with a tactical reserve.", "Dan: neon tinsel-fringe & blinking LED sweater + stuffed tree cone hat • Leo: 3-point jester elf cap"],
+  ["12", "Real vs. Fake Tree", "People ask if my tree is real. Let's just say I'll be vacuuming pine needles until the Fourth of July.", "Dan: 3D plush moose-head sweater + buffalo-plaid trapper hat • Leo: mini pine-tree cap & cape"],
+  ["13", "Christmas Music in November", "I don't complain when Christmas music starts in October. I simply wait until July to take my lights down. Balance.", "Dan: 3D snowflake & musical-note sweater + Santa earmuffs • Leo: fluffy white mini earmuffs"],
+  ["14", "The Eggnog", "I don't always drink eggnog. But when I do, a spoon can stand upright in it without assistance.", "Dan: 3D plush candy-cane sweater + striped Victorian nightcap • Leo: fuzzy Grinch-green beanie"],
+  ["15", "The Stocking Coal", "Santa left me a lump of coal once. I thanked him for the grill starter and asked for two more next year.", "Dan: 3D fuzzy green Grinch-hand sweater + tinsel flat cap • Leo: tiny Victorian bowler hat"],
+  ["16", "Mistletoe", "I don't stand under the mistletoe. The mistletoe relocates itself above wherever I happen to be standing.", "Dan: giant 3D felt holly & garland sweater + mistletoe cap • Leo: fuzzy Santa-bear hooded cap"],
+  ["17", "The Elf on the Shelf", "The Elf on the Shelf doesn't report on me. We have a mutual non-disclosure agreement.", "Dan: candy-button striped sweater + flashing curled elf cap • Leo: mini detective deerstalker"],
+  ["18", "The Guest Room", "My house is always open for the holidays. The Wi-Fi password, however, expires promptly on December twenty-sixth.", "Dan: 3D mini-mitten & micro-light Fair Isle sweater + snowman top hat • Leo: knit bobble beanie"],
+  ["19", "The Naughty List", "I checked Santa's naughty list. My name wasn't on it. I have my own binder.", "Dan: crimson ornament & blinking-star sweater + velvet Santa crown • Leo: crooked gold paper crown"],
+  ["20", "Christmas Morning Cleanup", "When it's time to clean up the wrapping paper, I once again become the most difficult man in the world to find.", "Dan: full walking-Christmas-tree sweater + light-up star hat (crouches behind wrapping paper!) • Leo: reindeer antlers + red bow tie"]
+];
+
+const intros = [
+  ["Intro A", "Shopping / Aluminum Foil", "Merry Christmas, everybody. Whether you finished shopping in October or you're currently wrapping gifts in aluminum foil, I've got a few holiday thoughts you might appreciate."],
+  ["Intro B", "Finest Seasonal Attire", "Merry Christmas, my friends. Leo and I have put on our finest seasonal attire to share a little hard-earned holiday wisdom. You're welcome."],
+  ["Intro C", "Ten Very Loud Sweaters", "Happy holidays, everybody. Christmas is a time for elegance, restraint, and dignity. Which is why I brought Leo, and ten very loud sweaters."]
+];
+
+const closers = [
+  ["Closer A", "Family & Leo", "From our family — and Leo — to yours, Merry Christmas. Stay merry, my friends."],
+  ["Closer B", "Warm, Curious, Merry", "From our tree to yours, Merry Christmas. Stay warm, stay curious, and stay merry, my friends."],
+  ["Closer C", "Untangled Lights", "From our table to yours, Merry Christmas. May your lights stay untangled — and stay merry, my friends."]
+];
+
+function render(list, containerId, group) {
+  const el = document.getElementById(containerId);
+  list.forEach(([id, title, line, meta]) => {
+    const label = document.createElement("label");
+    label.className = "item";
+    label.innerHTML = `
+      <input type="checkbox" data-group="${group}" data-id="${id}" data-title="${title}">
+      <div>
+        <div class="title">${group === 'joke' ? '#' + id + ' — ' : id + ' — '}${title}</div>
+        <div class="line">"${line}"</div>
+        ${meta ? `<div class="meta">${meta}</div>` : ""}
+      </div>
+    `;
+    const cb = label.querySelector("input");
+    cb.addEventListener("change", () => {
+      label.classList.toggle("checked", cb.checked);
+      updateCount();
+    });
+    el.appendChild(label);
+  });
+}
+
+function updateCount() {
+  const checked = document.querySelectorAll('input[data-group="joke"]:checked').length;
+  document.getElementById("countPill").textContent = `${checked} joke${checked === 1 ? '' : 's'} picked`;
+}
+
+render(jokes, "jokesList", "joke");
+render(intros, "introsList", "intro");
+render(closers, "closersList", "closer");
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const pickedJokes = [...document.querySelectorAll('input[data-group="joke"]:checked')].map(i => `#${i.dataset.id} (${i.dataset.title})`);
+  const pickedIntro = [...document.querySelectorAll('input[data-group="intro"]:checked')].map(i => i.dataset.id);
+  const pickedCloser = [...document.querySelectorAll('input[data-group="closer"]:checked')].map(i => i.dataset.id);
+  const text = `My Christmas Picks:\n- Jokes (${pickedJokes.length}): ${pickedJokes.join(", ") || "None yet"}\n- Intro: ${pickedIntro.join(", ") || "None yet"}\n- Closer: ${pickedCloser.join(", ") || "None yet"}`;
+  try {
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById("copyBtn");
+    btn.textContent = "Copied! Paste into chat";
+    setTimeout(() => btn.textContent = "Copy My Picks to Clipboard", 2200);
+  } catch {
+    alert(text);
+  }
+});
+</script>
+</body>
+</html>
